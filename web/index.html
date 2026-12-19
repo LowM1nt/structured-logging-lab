@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Logs Estruturados: correlação, redação e filtro por campo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span>Projeto pessoal de estudo</span>
+    <h1>Laboratório de Logs Estruturados</h1>
+    <p class="sub">Cada registro é um objeto com campos fixos e contexto, pronto para virar uma linha em JSON. A lógica desta página segue a mesma regra de <code>src/logger.js</code>, coberta por 15 testes automatizados.</p>
+  </header>
+
+  <section class="cartao">
+    <span class="rotulo">Simule requisições e veja os registros</span>
+    <div class="acoes">
+      <button class="primario" id="simular" type="button">Simular uma requisição</button>
+      <button class="secundario" id="simular-erro" type="button">Simular com erro de pagamento</button>
+      <button class="secundario" id="limpar" type="button">Limpar registros</button>
+    </div>
+    <div class="form-grade" style="margin-top:20px">
+      <label>Nível mínimo exibido
+        <select id="nivel">
+          <option value="debug">debug e acima</option>
+          <option value="info" selected>info e acima</option>
+          <option value="warn">warn e acima</option>
+          <option value="error">somente error</option>
+        </select>
+      </label>
+      <label>Buscar na mensagem
+        <input id="busca" type="search" placeholder="Exemplo: pagamento">
+      </label>
+    </div>
+    <div class="registros" id="registros" aria-live="polite"></div>
+    <p class="resumo" id="resumo"></p>
+  </section>
+
+  <section class="grade">
+    <article class="cartao passo">
+      <span class="numero">1</span>
+      <h2>Correlação acompanha a requisição</h2>
+      <p>Um identificador entra no início e aparece em todos os registros daquela requisição. Na hora do problema, o filtro por esse campo reconstrói a história inteira, na ordem.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">2</span>
+      <h2>Dado sensível não entra</h2>
+      <p>Senha, token e autorização são redigidos pelo nome do campo, em qualquer profundidade do objeto. O registro continua útil sem virar vazamento.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">3</span>
+      <h2>Busca por campo, não por texto solto</h2>
+      <p>Com nível, serviço, rota e duração como campos, a pergunta muda de procurar uma frase para filtrar registros. É a diferença entre ler e consultar.</p>
+    </article>
+  </section>
+
+  <p class="rodape">Código e testes no <a href="https://github.com/LowM1nt/structured-logging-lab">repositório do GitHub</a>. Os valores desta página são ilustrativos, para estudo.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

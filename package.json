@@ -1,0 +1,1 @@
+{"name":"structured-logging-lab","version":"1.0.0","private":true,"type":"module","description":"Laboratório interativo de logs estruturados: correlação por requisição, redação de dado sensível e filtro por campo.","scripts":{"test":"node --test tests/logger.test.js","exemplo":"node examples/uso.js"}}
